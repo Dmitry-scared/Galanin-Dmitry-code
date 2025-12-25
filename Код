@@ -1,0 +1,110 @@
+#include <iostream>
+#include <limits>
+
+using namespace std;
+
+void showMenu() {
+    cout << endl;
+    cout << "1. Calculate CAC" << endl;
+    cout << "2. Calculate clients count" << endl;
+    cout << "3. Exit" << endl;
+    cout << "Choose menu item: ";
+}
+
+void calculateCAC() {
+    double totalCosts;
+    int clientsCount;
+
+    cout << "Enter total marketing costs: ";
+    cin >> totalCosts;
+
+    cout << "Enter number of clients: ";
+    cin >> clientsCount;
+
+    if (cin.fail()) {
+        cout << "Input error" << endl;
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
+
+    if (totalCosts < 0) {
+        cout << "Input error" << endl;
+        return;
+    }
+
+    if (clientsCount <= 0) {
+        cout << "Input error" << endl;
+        return;
+    }
+
+    double cac = totalCosts / clientsCount;
+    cout << "CAC = " << cac << endl;
+}
+
+void calculateClientsCount() {
+    double totalCosts;
+    double desiredCAC;
+
+    cout << "Enter total marketing costs: ";
+    cin >> totalCosts;
+
+    cout << "Enter desired CAC: ";
+    cin >> desiredCAC;
+
+    if (cin.fail()) {
+        cout << "Input error" << endl;
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
+
+    if (totalCosts < 0) {
+        cout << "Input error" << endl;
+        return;
+    }
+
+    if (desiredCAC <= 0) {
+        cout << "Input error" << endl;
+        return;
+    }
+
+    int clients = static_cast<int>(totalCosts / desiredCAC);
+    if (totalCosts / desiredCAC > clients) {
+        clients++;
+    }
+
+    cout << "Minimum clients count: " << clients << endl;
+}
+
+int main() {
+    int choice = 0;
+
+    do {
+        showMenu();
+        cin >> choice;
+
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Wrong input" << endl;
+            continue;
+        }
+
+        if (choice == 1) {
+            calculateCAC();
+        }
+        else if (choice == 2) {
+            calculateClientsCount();
+        }
+        else if (choice == 3) {
+            cout << "Program finished" << endl;
+        }
+        else {
+            cout << "Wrong menu item" << endl;
+        }
+
+    } while (choice != 3);
+
+    return 0;
+}
